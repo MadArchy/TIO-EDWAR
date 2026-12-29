@@ -80,3 +80,78 @@ reelCta?.addEventListener('click', () => {
   dialog.showModal();
   form.elements.name.focus();
 });
+
+// Cinematic frost bokeh particles in Hero (GPU-light, pauses off-screen & honors reduced motion)
+const frostCanvas = document.querySelector('#frost-canvas');
+if (frostCanvas && !reduce) {
+  const ctx = frostCanvas.getContext('2d');
+  let particles = [], rafId = 0, heroVisible = true;
+  function resizeFrost() {
+    const rect = frostCanvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    frostCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    frostCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = rect.width < 650 ? 16 : 28;
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * rect.width,
+      y: Math.random() * rect.height,
+      r: 1.2 + Math.random() * 2.8,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: -0.15 - Math.random() * 0.35,
+      a: 0.16 + Math.random() * 0.36
+    }));
+  }
+  function drawFrost() {
+    if (!heroVisible) { rafId = 0; return; }
+    const w = frostCanvas.clientWidth, h = frostCanvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(110, 232, 255, ${p.a})`;
+      ctx.fill();
+    }
+    rafId = requestAnimationFrame(drawFrost);
+  }
+  resizeFrost();
+  window.addEventListener('resize', resizeFrost, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      heroVisible = entries[0]?.isIntersecting ?? true;
+      if (heroVisible && !rafId) drawFrost();
+    }, { threshold: 0.05 }).observe(hero);
+  }
+  drawFrost();
+}
+
+// Cinematic scroll parallax + 3D card tilt & specular spotlight (desktop fine pointer)
+if (!reduce) {
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    if (hero && sy < window.innerHeight * 1.2) {
+      hero.style.setProperty('--hero-scroll', (sy * 0.12).toFixed(1) + 'px');
+    }
+  }, { passive: true });
+}
+if (!reduce && matchMedia('(pointer:fine)').matches) {
+  document.querySelectorAll('.service, .reel-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      const rx = ((0.5 - py) * 7).toFixed(2);
+      const ry = ((px - 0.5) * 7).toFixed(2);
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+}

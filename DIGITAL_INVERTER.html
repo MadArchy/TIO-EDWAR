@@ -101,7 +101,43 @@ dialog[open]{animation:dialogPop .32s cubic-bezier(.22,.61,.36,1) both}
 
 @media(max-width:1000px){.reels-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.social-links{gap:10px}.social-btn{padding:10px 15px;font-size:13px}.hero-caption{bottom:70px}.social-dock{bottom:12px;padding:6px 10px;gap:8px}.social-dock .dock-btn{width:40px;height:40px;padding:0;border-radius:50%}.social-dock .dock-btn span{display:none}.social-dock.docked{right:10px;padding:8px 6px}.social-dock.docked .dock-btn{width:38px;height:38px}.reels-grid{grid-template-columns:repeat(2,1fr);gap:12px}.reel-play{width:44px;height:44px;font-size:15px}.reel-meta{left:10px;right:10px;bottom:10px}.reel-meta strong{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.social-dock,.btn::after,.service,.service .photo,.reel-card,.reel-card img,.reel-play,dialog[open]{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){.social-dock,.btn::after,.service,.service .photo,.reel-card,.reel-card img,.reel-play,dialog[open],.hero-visual,.hero-atmosphere,.frost-canvas,.intro,.reveal{transition:none!important;animation:none!important;filter:none!important}.frost-canvas{display:none}}
+
+/* Cinematic effects: atmosphere, Ken Burns, focus-pull reveals, 3D tilt & spotlight */
+@property --hero-scale{syntax:"<number>";inherits:false;initial-value:1}
+.hero-visual{will-change:transform;transform:translate3d(var(--hero-x,0px),calc(var(--hero-y,0px) + var(--hero-scroll,0px)),0) scale(var(--hero-scale,1));animation:kenBurns 18s ease-in-out infinite alternate}
+@keyframes kenBurns{0%{--hero-scale:1}100%{--hero-scale:1.055}}
+.hero-atmosphere{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(620px circle at 18% 36%,rgba(50,215,251,.16),transparent 62%),radial-gradient(520px circle at 32% 82%,rgba(28,155,187,.14),transparent 60%),radial-gradient(ellipse at center,transparent 56%,rgba(2,10,18,.52) 100%);animation:cineBreathe 9s ease-in-out infinite alternate}
+@keyframes cineBreathe{0%{opacity:.78;transform:scale(1)}100%{opacity:1;transform:scale(1.04)}}
+.frost-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+.hero-inner{position:relative;z-index:2}
+.intro{animation:cineTitle 1.05s cubic-bezier(.16,1,.3,1) both}
+.intro:nth-child(2){animation-delay:.12s}
+.intro:nth-child(3){animation-delay:.24s}
+.intro:nth-child(4){animation-delay:.36s}
+.intro:nth-child(5){animation-delay:.48s}
+@keyframes cineTitle{from{opacity:0;filter:blur(8px);transform:translateY(32px) scale(.985)}to{opacity:1;filter:blur(0);transform:none}}
+.js .reveal.visible{animation:cineReveal .9s cubic-bezier(.16,1,.3,1) both}
+.js .service:nth-child(2).visible,.js .reel-card:nth-child(2).visible{animation-delay:.08s}
+.js .service:nth-child(3).visible,.js .reel-card:nth-child(3).visible{animation-delay:.16s}
+.js .service:nth-child(4).visible,.js .reel-card:nth-child(4).visible{animation-delay:.24s}
+.js .reel-card:nth-child(5).visible{animation-delay:.06s}
+.js .reel-card:nth-child(6).visible{animation-delay:.14s}
+.js .reel-card:nth-child(7).visible{animation-delay:.22s}
+.js .reel-card:nth-child(8).visible{animation-delay:.30s}
+@keyframes cineReveal{from{opacity:.15;filter:blur(6px);transform:translateY(30px) scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
+
+/* 3D perspective tilt + dynamic cyan spotlight on cards */
+.service,.reel-card{transform-style:preserve-3d;will-change:transform}
+.service::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(50,215,251,.18),transparent 60%);transition:opacity .35s ease}
+.service:hover::after{opacity:1}
+.reel-card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(50,215,251,.26),transparent 58%);transition:opacity .35s ease}
+.reel-card:hover::before{opacity:1}
+
+/* Cinematic ambient glow on dark sections */
+.reels,.about,.contact{position:relative}
+.reels::before,.contact::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(760px,88%);height:1px;background:linear-gradient(90deg,transparent,rgba(50,215,251,.65),transparent);pointer-events:none}
+.about-picture{transition:background-position .25s ease-out}
 
 </style>
 
@@ -117,6 +153,8 @@ dialog[open]{animation:dialogPop .32s cubic-bezier(.22,.61,.36,1) both}
 <main>
 <section class="hero">
   <div class="hero-visual" role="img" aria-label="Técnico de refrigeración junto a un nevecón, imagen ilustrativa generada"></div>
+  <div class="hero-atmosphere" aria-hidden="true"></div>
+  <canvas id="frost-canvas" class="frost-canvas" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div class="hero-content">
       <div class="eyebrow intro">SERVICIO TÉCNICO ESPECIALIZADO</div>
@@ -265,6 +303,81 @@ reelCta?.addEventListener('click', () => {
   dialog.showModal();
   form.elements.name.focus();
 });
+
+// Cinematic frost bokeh particles in Hero (GPU-light, pauses off-screen & honors reduced motion)
+const frostCanvas = document.querySelector('#frost-canvas');
+if (frostCanvas && !reduce) {
+  const ctx = frostCanvas.getContext('2d');
+  let particles = [], rafId = 0, heroVisible = true;
+  function resizeFrost() {
+    const rect = frostCanvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    frostCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    frostCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = rect.width < 650 ? 16 : 28;
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * rect.width,
+      y: Math.random() * rect.height,
+      r: 1.2 + Math.random() * 2.8,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: -0.15 - Math.random() * 0.35,
+      a: 0.16 + Math.random() * 0.36
+    }));
+  }
+  function drawFrost() {
+    if (!heroVisible) { rafId = 0; return; }
+    const w = frostCanvas.clientWidth, h = frostCanvas.clientHeight;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(110, 232, 255, ${p.a})`;
+      ctx.fill();
+    }
+    rafId = requestAnimationFrame(drawFrost);
+  }
+  resizeFrost();
+  window.addEventListener('resize', resizeFrost, { passive: true });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      heroVisible = entries[0]?.isIntersecting ?? true;
+      if (heroVisible && !rafId) drawFrost();
+    }, { threshold: 0.05 }).observe(hero);
+  }
+  drawFrost();
+}
+
+// Cinematic scroll parallax + 3D card tilt & specular spotlight (desktop fine pointer)
+if (!reduce) {
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    if (hero && sy < window.innerHeight * 1.2) {
+      hero.style.setProperty('--hero-scroll', (sy * 0.12).toFixed(1) + 'px');
+    }
+  }, { passive: true });
+}
+if (!reduce && matchMedia('(pointer:fine)').matches) {
+  document.querySelectorAll('.service, .reel-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      const rx = ((0.5 - py) * 7).toFixed(2);
+      const ry = ((px - 0.5) * 7).toFixed(2);
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
 
 </script>
 </body>

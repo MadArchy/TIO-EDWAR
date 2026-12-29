@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://serviciotecnicoinvertercolombia.com/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://serviciotecnicoinvertercolombia.com/assets/og-cover.jpg</image:loc>
+      <image:title>Digital Inverter — Reparación de neveras y nevecones en Cúcuta, Norte de Santander</image:title>
+      <image:caption>Servicio técnico a domicilio de neveras y nevecones convencionales e inverter en Cúcuta, Norte de Santander.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-neveras.jpg</image:loc>
+      <image:title>Reparación de neveras a domicilio en Cúcuta</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-nevecones.webp</image:loc>
+      <image:title>Reparación de nevecones convencionales e inverter en Cúcuta</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-inverter.webp</image:loc>
+      <image:title>Diagnóstico y reparación de tarjetas electrónicas inverter</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-mantenimiento.webp</image:loc>
+      <image:title>Mantenimiento preventivo de neveras y nevecones</image:title>
+    </image:image>
+  </url>
+</urlset>

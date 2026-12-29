@@ -1,0 +1,25 @@
+{
+  "name": "Digital Inverter — Servicio Técnico en Cúcuta",
+  "short_name": "Digital Inverter",
+  "description": "Servicio técnico especializado en reparación y mantenimiento de neveras y nevecones convencionales e inverter a domicilio en Cúcuta, Norte de Santander. Todas las marcas, todos los días.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#04131f",
+  "theme_color": "#071b2b",
+  "lang": "es-CO",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

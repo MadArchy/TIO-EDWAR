@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Digital Inverter">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2a42"/>
+      <stop offset="100%" stop-color="#04131f"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8cecff"/>
+      <stop offset="100%" stop-color="#32d7fb"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="#32d7fb" stroke-opacity="0.38" stroke-width="2"/>
+  <g stroke="url(#ice)" stroke-width="3.4" stroke-linecap="round" fill="none" transform="translate(27 30)">
+    <line x1="0" y1="-17" x2="0" y2="17"/>
+    <line x1="-14.7" y1="-8.5" x2="14.7" y2="8.5"/>
+    <line x1="-14.7" y1="8.5" x2="14.7" y2="-8.5"/>
+    <polyline points="-4,-13 0,-9 4,-13"/>
+    <polyline points="-4,13 0,9 4,13"/>
+    <polyline points="-13.5,-3.5 -8.5,-5 -9.5,-10"/>
+    <polyline points="13.5,3.5 8.5,5 9.5,10"/>
+    <polyline points="-9.5,10 -8.5,5 -13.5,3.5"/>
+    <polyline points="9.5,-10 8.5,-5 13.5,-3.5"/>
+  </g>
+  <path d="M46 27 L36.5 41.5 H43.5 L40 54 L53 37.5 H45.5 Z" fill="#ffffff" stroke="#071b2b" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /DIGITAL_INVERTER.html
+
+Sitemap: https://serviciotecnicoinvertercolombia.com/sitemap.xml

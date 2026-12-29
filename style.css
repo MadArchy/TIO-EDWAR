@@ -93,16 +93,29 @@ dialog[open]{animation:dialogPop .32s cubic-bezier(.22,.61,.36,1) both}
 
 @media(max-width:1000px){.reels-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:650px){.social-links{gap:10px}.social-btn{padding:10px 15px;font-size:13px}.hero-caption{bottom:70px}.social-dock{bottom:12px;padding:6px 10px;gap:8px}.social-dock .dock-btn{width:40px;height:40px;padding:0;border-radius:50%}.social-dock .dock-btn span{display:none}.social-dock.docked{right:10px;padding:8px 6px}.social-dock.docked .dock-btn{width:38px;height:38px}.reels-grid{grid-template-columns:repeat(2,1fr);gap:12px}.reel-play{width:44px;height:44px;font-size:15px}.reel-meta{left:10px;right:10px;bottom:10px}.reel-meta strong{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.social-dock,.btn::after,.service,.service .photo,.reel-card,.reel-card img,.reel-play,dialog[open],.hero-visual,.hero-atmosphere,.frost-canvas,.intro,.reveal{transition:none!important;animation:none!important;filter:none!important}.frost-canvas{display:none}}
+@media(prefers-reduced-motion:reduce){.social-dock,.btn::after,.service,.service .photo,.reel-card,.reel-card img,.reel-play,dialog[open],.hero-visual,.hero-atmosphere,.hero-beams,.hero-mist,.hero-grid,.frost-canvas,.intro,.reveal,.hero h1 span,.hero .actions .btn:first-child{transition:none!important;animation:none!important;filter:none!important}.frost-canvas{display:none}}
 
-/* Cinematic effects: atmosphere, Ken Burns, focus-pull reveals, 3D tilt & spotlight */
+/* Cinematic Hero: volumetric beams, cold mist, interactive blueprint grid, lens flare, 2.5D parallax */
 @property --hero-scale{syntax:"<number>";inherits:false;initial-value:1}
-.hero-visual{will-change:transform;transform:translate3d(var(--hero-x,0px),calc(var(--hero-y,0px) + var(--hero-scroll,0px)),0) scale(var(--hero-scale,1));animation:kenBurns 18s ease-in-out infinite alternate}
-@keyframes kenBurns{0%{--hero-scale:1}100%{--hero-scale:1.055}}
-.hero-atmosphere{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(620px circle at 18% 36%,rgba(50,215,251,.16),transparent 62%),radial-gradient(520px circle at 32% 82%,rgba(28,155,187,.14),transparent 60%),radial-gradient(ellipse at center,transparent 56%,rgba(2,10,18,.52) 100%);animation:cineBreathe 9s ease-in-out infinite alternate}
-@keyframes cineBreathe{0%{opacity:.78;transform:scale(1)}100%{opacity:1;transform:scale(1.04)}}
-.frost-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+.hero-visual{will-change:transform;transform:translate3d(var(--hero-x,0px),calc(var(--hero-y,0px) + var(--hero-scroll,0px)),0) scale(var(--hero-scale,1));animation:kenBurns 16s ease-in-out infinite alternate}
+@keyframes kenBurns{0%{--hero-scale:1}100%{--hero-scale:1.06}}
+.hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(50,215,251,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(50,215,251,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(520px circle at var(--hx,26%) var(--hy,48%),rgba(0,0,0,.95) 0%,rgba(0,0,0,.22) 55%,transparent 82%);mask-image:radial-gradient(520px circle at var(--hx,26%) var(--hy,48%),rgba(0,0,0,.95) 0%,rgba(0,0,0,.22) 55%,transparent 82%);transition:opacity .4s ease}
+.hero-beams{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:conic-gradient(from 118deg at 18% 12%,transparent 0deg,rgba(50,215,251,.2) 14deg,transparent 30deg,rgba(140,236,255,.12) 44deg,transparent 62deg);filter:blur(26px);mix-blend-mode:screen;animation:beamSweep 11s ease-in-out infinite alternate}
+@keyframes beamSweep{0%{transform:translate3d(-3%,0,0) rotate(-4deg);opacity:.62}100%{transform:translate3d(4%,2%,0) rotate(5deg);opacity:1}}
+.hero-mist{position:absolute;left:-15%;right:-15%;bottom:-8%;height:48%;z-index:1;pointer-events:none;background:radial-gradient(ellipse 46% 65% at 22% 88%,rgba(50,215,251,.22),transparent 70%),radial-gradient(ellipse 42% 55% at 48% 96%,rgba(140,236,255,.15),transparent 72%);filter:blur(34px);animation:mistDrift 13s ease-in-out infinite alternate}
+@keyframes mistDrift{0%{transform:translate3d(-4%,2%,0) scale(1)}100%{transform:translate3d(5%,-3%,0) scale(1.08)}}
+.hero-atmosphere{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(640px circle at var(--hx,24%) var(--hy,44%),rgba(50,215,251,.22),transparent 58%),radial-gradient(ellipse at center,transparent 52%,rgba(2,10,18,.62) 100%);animation:cineBreathe 8s ease-in-out infinite alternate}
+@keyframes cineBreathe{0%{opacity:.82}100%{opacity:1}}
+.frost-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hero-inner{position:relative;z-index:2}
+.hero-content{transform:translate3d(calc(var(--hero-x,0px) * -0.45),calc(var(--hero-y,0px) * -0.35),0);transition:transform .35s ease-out}
+.hero h1 span{position:relative;display:inline-block;background:linear-gradient(105deg,#b5e8ff 0%,#ffffff 34%,#32d7fb 52%,#e4f8ff 72%,#8cecff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(50,215,251,.34));animation:iceShimmer 6.5s linear infinite}
+@keyframes iceShimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(50,215,251,.1);border:1px solid rgba(50,215,251,.35);backdrop-filter:blur(8px);box-shadow:0 0 22px rgba(50,215,251,.18)}
+.hero .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+.hero .actions .btn:first-child{box-shadow:0 0 0 0 rgba(50,215,251,.48),0 10px 28px rgba(50,215,251,.28);animation:ctaHalo 3.2s ease-in-out infinite}
+@keyframes ctaHalo{0%,100%{box-shadow:0 0 0 0 rgba(50,215,251,.42),0 10px 28px rgba(50,215,251,.28)}50%{box-shadow:0 0 0 10px rgba(50,215,251,0),0 14px 36px rgba(50,215,251,.45)}}
 .intro{animation:cineTitle 1.05s cubic-bezier(.16,1,.3,1) both}
 .intro:nth-child(2){animation-delay:.12s}
 .intro:nth-child(3){animation-delay:.24s}

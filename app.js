@@ -9,8 +9,8 @@ if ('IntersectionObserver' in window && !reduce) {
 } else revealEls.forEach(el=>el.classList.add('visible'));
 const hero = document.querySelector('.hero');
 if (!reduce && matchMedia('(pointer:fine)').matches) {
- hero.addEventListener('pointermove',e=>{const box=hero.getBoundingClientRect();hero.style.setProperty('--hero-x',((e.clientX-box.left-box.width/2)/box.width*16)+'px');hero.style.setProperty('--hero-y',((e.clientY-box.top-box.height/2)/box.height*12)+'px')});
- hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--hero-x','0px');hero.style.setProperty('--hero-y','0px')});
+ hero.addEventListener('pointermove',e=>{const box=hero.getBoundingClientRect();const px=(e.clientX-box.left)/box.width;const py=(e.clientY-box.top)/box.height;hero.style.setProperty('--hx',(px*100).toFixed(1)+'%');hero.style.setProperty('--hy',(py*100).toFixed(1)+'%');hero.style.setProperty('--hero-x',((px-0.5)*18)+'px');hero.style.setProperty('--hero-y',((py-0.5)*12)+'px')});
+ hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--hero-x','0px');hero.style.setProperty('--hero-y','0px');hero.style.setProperty('--hx','26%');hero.style.setProperty('--hy','46%')});
 }
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.addEventListener('click',()=>{let opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Cerrar menú':'Abrir menú')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menú')}));
 const dialog=document.querySelector('#request'),form=document.querySelector('#request-form'),result=document.querySelector('#result'),message=document.querySelector('#message'),feedback=document.querySelector('#feedback');
@@ -81,39 +81,51 @@ reelCta?.addEventListener('click', () => {
   form.elements.name.focus();
 });
 
-// Cinematic frost bokeh particles in Hero (GPU-light, pauses off-screen & honors reduced motion)
+// Cinematic 3-depth frost bokeh & light motes in Hero (GPU-light, pauses off-screen & honors reduced motion)
 const frostCanvas = document.querySelector('#frost-canvas');
 if (frostCanvas && !reduce) {
   const ctx = frostCanvas.getContext('2d');
-  let particles = [], rafId = 0, heroVisible = true;
+  let particles = [], rafId = 0, heroVisible = true, tick = 0;
   function resizeFrost() {
     const rect = frostCanvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     frostCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
     frostCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = rect.width < 650 ? 16 : 28;
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * rect.width,
-      y: Math.random() * rect.height,
-      r: 1.2 + Math.random() * 2.8,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: -0.15 - Math.random() * 0.35,
-      a: 0.16 + Math.random() * 0.36
-    }));
+    const count = rect.width < 650 ? 22 : 42;
+    particles = Array.from({ length: count }, (_, idx) => {
+      const bokeh = idx < Math.floor(count * 0.28);
+      return {
+        x: Math.random() * rect.width * (bokeh ? 0.65 : 1),
+        y: Math.random() * rect.height,
+        r: bokeh ? (5 + Math.random() * 11) : (1.1 + Math.random() * 2.4),
+        vx: (Math.random() - 0.5) * (bokeh ? 0.18 : 0.32),
+        vy: -(bokeh ? 0.12 : 0.22) - Math.random() * 0.38,
+        a: bokeh ? (0.08 + Math.random() * 0.14) : (0.28 + Math.random() * 0.45),
+        phase: Math.random() * Math.PI * 2,
+        bokeh
+      };
+    });
   }
   function drawFrost() {
     if (!heroVisible) { rafId = 0; return; }
+    tick += 0.015;
     const w = frostCanvas.clientWidth, h = frostCanvas.clientHeight;
     ctx.clearRect(0, 0, w, h);
     for (const p of particles) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-      if (p.x < -10) p.x = w + 10;
-      if (p.x > w + 10) p.x = -10;
+      p.x += p.vx + Math.sin(tick + p.phase) * 0.18;
+      p.y += p.vy;
+      if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w * (p.bokeh ? 0.68 : 1); }
+      if (p.x < -20) p.x = w + 20;
+      if (p.x > w + 20) p.x = -20;
+      const pulse = p.a * (0.72 + 0.28 * Math.sin(tick * 1.6 + p.phase));
+      const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * (p.bokeh ? 2.4 : 2.2));
+      grad.addColorStop(0, `rgba(215, 248, 255, ${pulse})`);
+      grad.addColorStop(0.45, `rgba(50, 215, 251, ${pulse * 0.65})`);
+      grad.addColorStop(1, 'rgba(50, 215, 251, 0)');
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(110, 232, 255, ${p.a})`;
+      ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
       ctx.fill();
     }
     rafId = requestAnimationFrame(drawFrost);

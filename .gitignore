@@ -1,5 +1,5 @@
 # Raw unoptimized WhatsApp videos (the site uses optimized assets/videos/)
-videos/
+/videos/
 
 # OS & editor files
 .DS_Store

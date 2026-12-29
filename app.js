@@ -8,10 +8,6 @@ if ('IntersectionObserver' in window && !reduce) {
  revealEls.forEach(el => observer.observe(el));
 } else revealEls.forEach(el=>el.classList.add('visible'));
 const hero = document.querySelector('.hero');
-if (!reduce && matchMedia('(pointer:fine)').matches) {
- hero.addEventListener('pointermove',e=>{const box=hero.getBoundingClientRect();const px=(e.clientX-box.left)/box.width;const py=(e.clientY-box.top)/box.height;hero.style.setProperty('--hx',(px*100).toFixed(1)+'%');hero.style.setProperty('--hy',(py*100).toFixed(1)+'%');hero.style.setProperty('--hero-x',((px-0.5)*18)+'px');hero.style.setProperty('--hero-y',((py-0.5)*12)+'px')});
- hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--hero-x','0px');hero.style.setProperty('--hero-y','0px');hero.style.setProperty('--hx','26%');hero.style.setProperty('--hy','46%')});
-}
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.addEventListener('click',()=>{let opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Cerrar menú':'Abrir menú')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menú')}));
 const dialog=document.querySelector('#request'),form=document.querySelector('#request-form'),result=document.querySelector('#result'),message=document.querySelector('#message'),feedback=document.querySelector('#feedback');
 let trigger;
@@ -141,7 +137,7 @@ if (frostCanvas && !reduce) {
   drawFrost();
 }
 
-// Cinematic scroll parallax + 3D card tilt & specular spotlight (desktop fine pointer)
+// Cinematic scroll parallax
 if (!reduce) {
   window.addEventListener('scroll', () => {
     const sy = window.scrollY;
@@ -149,21 +145,4 @@ if (!reduce) {
       hero.style.setProperty('--hero-scroll', (sy * 0.12).toFixed(1) + 'px');
     }
   }, { passive: true });
-}
-if (!reduce && matchMedia('(pointer:fine)').matches) {
-  document.querySelectorAll('.service, .reel-card').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-      const rx = ((0.5 - py) * 7).toFixed(2);
-      const ry = ((px - 0.5) * 7).toFixed(2);
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.transform = '';
-    });
-  });
 }

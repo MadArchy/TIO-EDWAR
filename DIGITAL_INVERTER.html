@@ -105,7 +105,7 @@ dialog[open]{animation:dialogPop .32s cubic-bezier(.22,.61,.36,1) both}
 
 /* Cinematic Hero: volumetric beams, cold mist, interactive blueprint grid, lens flare, 2.5D parallax */
 @property --hero-scale{syntax:"<number>";inherits:false;initial-value:1}
-.hero-visual{will-change:transform;transform:translate3d(var(--hero-x,0px),calc(var(--hero-y,0px) + var(--hero-scroll,0px)),0) scale(var(--hero-scale,1));animation:kenBurns 16s ease-in-out infinite alternate}
+.hero-visual{will-change:transform;transform:translate3d(0,var(--hero-scroll,0px),0) scale(var(--hero-scale,1));animation:kenBurns 16s ease-in-out infinite alternate}
 @keyframes kenBurns{0%{--hero-scale:1}100%{--hero-scale:1.06}}
 .hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(50,215,251,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(50,215,251,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(520px circle at var(--hx,26%) var(--hy,48%),rgba(0,0,0,.95) 0%,rgba(0,0,0,.22) 55%,transparent 82%);mask-image:radial-gradient(520px circle at var(--hx,26%) var(--hy,48%),rgba(0,0,0,.95) 0%,rgba(0,0,0,.22) 55%,transparent 82%);transition:opacity .4s ease}
 .hero-beams{position:absolute;inset:-20%;z-index:0;pointer-events:none;background:conic-gradient(from 118deg at 18% 12%,transparent 0deg,rgba(50,215,251,.2) 14deg,transparent 30deg,rgba(140,236,255,.12) 44deg,transparent 62deg);filter:blur(26px);mix-blend-mode:screen;animation:beamSweep 11s ease-in-out infinite alternate}
@@ -116,7 +116,6 @@ dialog[open]{animation:dialogPop .32s cubic-bezier(.22,.61,.36,1) both}
 @keyframes cineBreathe{0%{opacity:.82}100%{opacity:1}}
 .frost-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .hero-inner{position:relative;z-index:2}
-.hero-content{transform:translate3d(calc(var(--hero-x,0px) * -0.45),calc(var(--hero-y,0px) * -0.35),0);transition:transform .35s ease-out}
 .hero h1 span{position:relative;display:inline-block;background:linear-gradient(105deg,#b5e8ff 0%,#ffffff 34%,#32d7fb 52%,#e4f8ff 72%,#8cecff 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(50,215,251,.34));animation:iceShimmer 6.5s linear infinite}
 @keyframes iceShimmer{0%{background-position:0% 50%}100%{background-position:220% 50%}}
 .hero .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(50,215,251,.1);border:1px solid rgba(50,215,251,.35);backdrop-filter:blur(8px);box-shadow:0 0 22px rgba(50,215,251,.18)}
@@ -139,13 +138,6 @@ dialog[open]{animation:dialogPop .32s cubic-bezier(.22,.61,.36,1) both}
 .js .reel-card:nth-child(7).visible{animation-delay:.22s}
 .js .reel-card:nth-child(8).visible{animation-delay:.30s}
 @keyframes cineReveal{from{opacity:.15;filter:blur(6px);transform:translateY(30px) scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
-
-/* 3D perspective tilt + dynamic cyan spotlight on cards */
-.service,.reel-card{transform-style:preserve-3d;will-change:transform}
-.service::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(50,215,251,.18),transparent 60%);transition:opacity .35s ease}
-.service:hover::after{opacity:1}
-.reel-card::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(50,215,251,.26),transparent 58%);transition:opacity .35s ease}
-.reel-card:hover::before{opacity:1}
 
 /* Cinematic ambient glow on dark sections */
 .reels,.about,.contact{position:relative}
@@ -247,10 +239,6 @@ if ('IntersectionObserver' in window && !reduce) {
  revealEls.forEach(el => observer.observe(el));
 } else revealEls.forEach(el=>el.classList.add('visible'));
 const hero = document.querySelector('.hero');
-if (!reduce && matchMedia('(pointer:fine)').matches) {
- hero.addEventListener('pointermove',e=>{const box=hero.getBoundingClientRect();const px=(e.clientX-box.left)/box.width;const py=(e.clientY-box.top)/box.height;hero.style.setProperty('--hx',(px*100).toFixed(1)+'%');hero.style.setProperty('--hy',(py*100).toFixed(1)+'%');hero.style.setProperty('--hero-x',((px-0.5)*18)+'px');hero.style.setProperty('--hero-y',((py-0.5)*12)+'px')});
- hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--hero-x','0px');hero.style.setProperty('--hero-y','0px');hero.style.setProperty('--hx','26%');hero.style.setProperty('--hy','46%')});
-}
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.addEventListener('click',()=>{let opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Cerrar menú':'Abrir menú')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menú')}));
 const dialog=document.querySelector('#request'),form=document.querySelector('#request-form'),result=document.querySelector('#result'),message=document.querySelector('#message'),feedback=document.querySelector('#feedback');
 let trigger;
@@ -380,7 +368,7 @@ if (frostCanvas && !reduce) {
   drawFrost();
 }
 
-// Cinematic scroll parallax + 3D card tilt & specular spotlight (desktop fine pointer)
+// Cinematic scroll parallax
 if (!reduce) {
   window.addEventListener('scroll', () => {
     const sy = window.scrollY;
@@ -388,23 +376,6 @@ if (!reduce) {
       hero.style.setProperty('--hero-scroll', (sy * 0.12).toFixed(1) + 'px');
     }
   }, { passive: true });
-}
-if (!reduce && matchMedia('(pointer:fine)').matches) {
-  document.querySelectorAll('.service, .reel-card').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-      card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-      const rx = ((0.5 - py) * 7).toFixed(2);
-      const ry = ((px - 0.5) * 7).toFixed(2);
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.transform = '';
-    });
-  });
 }
 
 </script>

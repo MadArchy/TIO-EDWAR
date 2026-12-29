@@ -1,0 +1,7 @@
+# Raw unoptimized WhatsApp videos (the site uses optimized assets/videos/)
+videos/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini

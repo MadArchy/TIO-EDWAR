@@ -8,7 +8,7 @@ Todo lo que necesitas **copiar y pegar** para posicionar **Digital Inverter** (`
 Entra a https://www.google.com/intl/es-419/business/ y llena exactamente estos campos:
 
 - **Nombre del negocio:**
-  `Digital Inverter - Reparación de Neveras y Nevecones en Cúcuta`
+  `Digital Inverter` (solo el nombre real; Google prohíbe agregar servicios o ciudad)
 - **Categoría principal:**
   `Servicio de reparación de electrodomésticos`
 - **Categorías adicionales:**
@@ -36,16 +36,14 @@ Digital Inverter es servicio técnico independiente multimarca a domicilio en C�
 
 ---
 
-## 2. Plantilla de WhatsApp para Conseguir Reseñas de 5 Estrellas (El #1 en Ranking Local)
+## 2. Plantilla de WhatsApp para pedir reseñas honestas
 Después de terminar cada reparación exitosa, copia tu enlace de reseñas de Google Maps y envíale esto al cliente por WhatsApp:
 
 ```text
-Hola [Nombre] 👋 Gracias por confiar en Digital Inverter para el servicio de tu nevera.
-
-Si quedaste satisfecho con la atención, nos ayudarías muchísimo dejándonos una calificación rápida de 5 estrellas en Google (toma 20 segundos):
-👉 [PEGA AQUÍ TU ENLACE DE RESEÑAS DE GOOGLE]
-
-Si puedes mencionar "reparación de nevera en Cúcuta" (o Los Patios / Villa del Rosario), nos ayuda aún más a que otras familias nos encuentren. ¡Muchas gracias y quedamos a la orden! ❄️⚡
+Hola [Nombre], gracias por confiarnos la revisión de tu nevera.
+Si tienes un minuto, nos ayudaría que contaras en Google cómo te fue con el servicio:
+[enlace de reseñas]
+Y si algo no quedó bien, escríbeme por aquí y lo revisamos.
 ```
 
 > **Meta recomendada:** llegar a **15 reseñas reales** en las primeras 4 semanas y **responder todas las reseñas** usando palabras naturales como *"Gracias por confiar en Digital Inverter en Cúcuta"*. Google premia muchísimo responder reseñas rápido.

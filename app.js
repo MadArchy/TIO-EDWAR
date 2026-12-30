@@ -18,6 +18,9 @@ document.addEventListener('click', e => {
   const wa = e.target.closest('a[href*="wa.me"]');
   if (wa) trackEvent('whatsapp_click', { page_path: location.pathname, link_text: (wa.textContent || 'WhatsApp').trim() });
 });
+document.addEventListener('click', e => {
+  if (e.target.closest('a[href^="tel:"]')) trackEvent('phone_click', { page_path: location.pathname });
+});
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 const revealEls = [...document.querySelectorAll('.reveal')];
@@ -29,11 +32,11 @@ const hero = document.querySelector('.hero');
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.addEventListener('click',()=>{let opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Cerrar menú':'Abrir menú')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menú')}));
 const dialog=document.querySelector('#request'),form=document.querySelector('#request-form'),result=document.querySelector('#result'),message=document.querySelector('#message'),feedback=document.querySelector('#feedback');
 let trigger;
-if (whatsappReady) document.querySelector('.form-note').textContent='Revisa el mensaje y abre WhatsApp para enviarlo al número oficial.';
+if (whatsappReady) document.querySelector('.form-note').textContent='Al continuar se abre WhatsApp con tu mensaje listo para enviar.';
 function showForm(){result.hidden=true;form.hidden=false;feedback.textContent=''}
 document.querySelectorAll('[data-request]').forEach(btn=>btn.addEventListener('click',()=>{trigger=btn;showForm();if(btn.dataset.service)form.elements.service.value=btn.dataset.service;dialog.showModal();form.elements.name.focus()}));
 dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>trigger?.focus());dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}});
-form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);trackEvent('service_request_prepare',{service:data.get('service')||'otro',page_path:location.pathname});message.value='Hola, Digital Inverter. Quiero solicitar un servicio técnico.\n\nNombre: '+data.get('name').trim()+'\nServicio: '+data.get('service')+'\nMarca/modelo: '+(data.get('model').trim()||'Por confirmar')+'\nFalla: '+data.get('problem').trim();form.hidden=true;result.hidden=false;message.focus();if(whatsappReady){const link=document.createElement('a');link.className='btn';link.target='_blank';link.rel='noopener';link.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message.value);link.textContent='Abrir WhatsApp';result.querySelector('.wa-link')?.remove();link.classList.add('wa-link');result.prepend(link)}});
+form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);trackEvent('service_request_prepare',{service:data.get('service')||'otro',page_path:location.pathname});message.value='Hola, Digital Inverter. Quiero solicitar un servicio técnico.\n\nNombre: '+data.get('name').trim()+'\nServicio: '+data.get('service')+'\nMarca/modelo: '+(data.get('model').trim()||'Por confirmar')+'\nFalla: '+data.get('problem').trim();form.hidden=true;result.hidden=false;message.focus();if(whatsappReady){const link=document.createElement('a');link.className='btn';link.target='_blank';link.rel='noopener';link.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message.value);link.textContent='Abrir WhatsApp';result.querySelector('.wa-link')?.remove();link.classList.add('wa-link');result.prepend(link);const opened=window.open(link.href,'_blank');if(opened){opened.opener=null;trackEvent('whatsapp_click',{page_path:location.pathname,link_text:'Formulario'})}feedback.textContent=opened?'Abrimos WhatsApp con tu mensaje. Falta que lo envíes allí.':'Toca «Abrir WhatsApp» para enviar tu mensaje.'}});
 document.querySelector('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.value);feedback.textContent='Solicitud copiada. No se ha enviado todavía.'}catch{message.focus();message.select();try{if(document.execCommand('copy')){feedback.textContent='Solicitud copiada. No se ha enviado todavía.';return}}catch{}feedback.textContent='Selecciona y copia manualmente el mensaje.'}});
 document.querySelector('#edit').addEventListener('click',()=>{showForm();form.elements.name.focus()});
 
@@ -69,7 +72,7 @@ document.querySelectorAll('[data-reel]').forEach(btn => {
     reelTrigger = btn;
     const id = btn.dataset.reel;
     reelTitle.textContent = btn.dataset.title || 'Trabajo real';
-    reelStage.innerHTML = `<video controls autoplay playsinline preload="metadata" poster="assets/videos/${id}.webp"><source src="assets/videos/${id}.mp4" type="video/mp4"><source src="assets/videos/${id}.webm" type="video/webm">Tu navegador no soporta video HTML5.</video>`;
+    reelStage.innerHTML = `<video controls autoplay playsinline preload="metadata" poster="/assets/videos/${id}.webp"><source src="/assets/videos/${id}.mp4" type="video/mp4">Tu navegador no soporta video HTML5.</video>`;
     reelModal.showModal();
   });
 });

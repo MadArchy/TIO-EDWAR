@@ -52,14 +52,14 @@ El repositorio ya incluye [`firebase.json`](./firebase.json) optimizado con:
 ### B. Google Perfil de Negocio (Google Maps — el canal #1 para servicio a domicilio en Cúcuta)
 Para aparecer cuando alguien busca *"técnico de neveras en Cúcuta"*, *"reparación de neveras inverter Cúcuta"* o *"arreglo de neveras cerca de mí"*:
 1. Crea tu ficha gratuita en [Google Perfil de Negocio](https://www.google.com/intl/es-419/business/).
-2. **Nombre del negocio:** `Digital Inverter - Servicio Técnico de Neveras en Cúcuta`
+2. **Nombre del negocio:** `Digital Inverter` (solo el nombre real)
 3. **Categoría principal:** `Servicio de reparación de electrodomésticos`
 4. **Categoría secundaria:** `Servicio de reparación de refrigeradores`
 5. **Tipo de negocio:** Marca **Área de servicio** y agrega **Cúcuta, Norte de Santander** (y si atiendes municipios cercanos como Los Patios, Villa del Rosario o El Zulia, agrégalos también). Así proteges tu dirección personal mientras apareces en Google Maps en toda tu zona.
 6. **Sitio web:** `https://serviciotecnicoinvertercolombia.com/`
 7. **Teléfono:** `+57 313 496 9614`
 8. **Horario:** Abierto todos los días (incluye domingos y festivos).
-9. **Reseñas (oro puro para SEO local):** Al terminar cada reparación exitosa, envía al cliente tu enlace directo de reseñas de Google por WhatsApp pidiéndole que mencione el servicio y la ciudad (*"excelente técnico de neveras inverter en Cúcuta"*).
+9. **Reseñas (oro puro para SEO local):** Al terminar cada reparación exitosa, envía al cliente tu enlace directo de reseñas de Google por WhatsApp sin pedirle palabras ni calificación específicas.
 
 ---
 

@@ -1,0 +1,35 @@
+{
+  "_instrucciones": "Cambia null por el dato real. Lo que quede en null o vacío no se publica. El repositorio es público: no pongas datos privados.",
+  "nombre_definitivo": null,
+  "tecnico": {
+    "nombre": null,
+    "anios_experiencia": null,
+    "formacion": null,
+    "foto": null
+  },
+  "horario": { "abre": null, "cierra": null, "atiende_festivos": null },
+  "visita": { "valor_cop": null, "se_descuenta_si_repara": null },
+  "garantia": { "dias": null, "que_cubre": null, "que_no_cubre": null },
+  "politica_de_datos": { "responsable": null, "correo": null },
+  "barrios": {
+    "cucuta": [],
+    "los_patios": [],
+    "villa_del_rosario": [],
+    "el_zulia": []
+  },
+  "redes": { "facebook": null, "instagram": null, "tiktok": null },
+  "casos": [
+    {
+      "confirmado_por_tecnico": false,
+      "video": "assets/videos/reel-01.mp4",
+      "marca": null,
+      "modelo": null,
+      "codigo_error": "Er dH",
+      "sintoma": null,
+      "mediciones": null,
+      "causa": null,
+      "solucion": null,
+      "resultado": null
+    }
+  ]
+}

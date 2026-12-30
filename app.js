@@ -1,5 +1,5 @@
 const WA_NUMBER = '573134969614'; // Configura el número oficial con código de país (solo dígitos), sin + ni espacios.
-const GA4_ID = ''; // Opcional: pega aquí tu ID de medición de Google Analytics 4 (ej. 'G-XXXXXXXXXX') para medir clics de WhatsApp y visitas.
+const GA4_ID = 'G-E21VM7CMFG'; // Google Analytics 4 — Digital Inverter Web (serviciotecnicoinvertercolombia.com)
 const whatsappReady = /^[1-9]\d{7,14}$/.test(WA_NUMBER);
 function trackEvent(name, params = {}) {
   if (typeof window.gtag === 'function') window.gtag('event', name, params);

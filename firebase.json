@@ -14,7 +14,10 @@
       "PROMPT_MAESTRO_DIGITAL_INVERTER.md",
       "SEO_Y_REDES.md",
       "KIT_TOP1_GOOGLE_CUCUTA.md",
-      "DIGITAL_INVERTER.html"
+      "DIGITAL_INVERTER.html",
+      "videos/**",
+      "assets/hero.png",
+      "assets/services.png"
     ],
     "headers": [
       {

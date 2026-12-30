@@ -154,4 +154,58 @@ dialog[open]{animation:dialogPop .32s cubic-bezier(.22,.61,.36,1) both}
 .contact-direct{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:18px;font-size:14.5px;color:#c7dfec}
 .contact-direct a{color:var(--cyan);font-weight:650}
 .contact-direct a:hover{text-decoration:underline}
-@media(max-width:650px){.faq-item summary{padding:16px 18px;font-size:16px}.faq-item p{padding:0 18px 16px;font-size:14.5px}}
+
+/* Service card link to dedicated SEO page */
+.service-actions{margin-top:auto;display:grid;gap:9px}
+.service-more{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:9px;font-size:13.5px;font-weight:650;color:#17526d;background:#f4f9fc;border:1px solid #d9e9f2;transition:color .2s,border-color .2s,background .2s}
+.service-more:hover{color:#032132;border-color:var(--cyan);background:#e6f8fe}
+
+/* Technical faults, multi-brand & coverage SEO sections */
+.faults{background:#fff;color:var(--ink)}
+.faults-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fault-card{border:1px solid #d8e6ef;border-radius:16px;padding:22px;background:linear-gradient(180deg,#ffffff 0%,#f7fbfd 100%);display:flex;flex-direction:column;gap:10px;transition:transform .28s ease,border-color .25s ease,box-shadow .28s ease}
+.fault-card:hover{transform:translateY(-4px);border-color:#32d7fb88;box-shadow:0 14px 32px rgba(7,27,43,.09)}
+.fault-badge{align-self:flex-start;font-family:var(--font-display);font-size:11px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:#007a99;background:#e8f8fd;border:1px solid #c3ecf8;padding:4px 10px;border-radius:999px}
+.fault-card h3{font-size:19px;color:#071b2b;line-height:1.2;letter-spacing:-.02em}
+.fault-card p{font-size:14.5px;color:#516a7a;line-height:1.55}
+.fault-card .fault-link{margin-top:auto;padding-top:10px;font-size:13.5px;font-weight:700;color:#007f9e;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding-left:0;text-align:left}
+.fault-card .fault-link:hover{color:#032132;text-decoration:underline}
+
+.brands-coverage{background:#061826;color:#fff;position:relative}
+.brands-coverage::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(760px,88%);height:1px;background:linear-gradient(90deg,transparent,rgba(50,215,251,.65),transparent);pointer-events:none}
+.brands-coverage .eyebrow{color:var(--cyan)}
+.brands-coverage .section-top p{color:#aac0cf}
+.bc-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:22px}
+.bc-panel{background:rgba(10,38,57,.72);border:1px solid #32d7fb2b;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.bc-panel h3{font-size:23px;color:#fff;letter-spacing:-.02em}
+.bc-panel p{color:#b7cedc;font-size:15px;line-height:1.6}
+.chip-list{display:flex;flex-wrap:wrap;gap:9px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:650;color:#e7f8ff;background:rgba(50,215,251,.1);border:1px solid rgba(50,215,251,.32)}
+.chip-geo{background:rgba(255,255,255,.07);border-color:rgba(140,236,255,.35)}
+.bc-note{font-size:13px;color:#8faec0;margin-top:auto}
+
+/* Dedicated technical service landing pages */
+.sub-hero{position:relative;padding:clamp(44px,6vw,78px) clamp(22px,6vw,90px);background:radial-gradient(ellipse at 82% 18%,rgba(50,215,251,.18),transparent 54%),linear-gradient(135deg,#04131f 0%,#082135 60%,#0a2c44 100%);border-bottom:1px solid #32d7fb29}
+.sub-hero-inner{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,54px);align-items:center}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;color:#9bb8c9;margin-bottom:18px}
+.breadcrumb a{color:#cfe6f3}
+.breadcrumb a:hover{color:var(--cyan)}
+.sub-hero h1{font-size:clamp(30px,3.8vw,52px);line-height:1.08;margin:12px 0 16px;color:#fff}
+.sub-hero h1 span{color:var(--cyan)}
+.sub-hero-lead{font-size:clamp(16px,1.4vw,19px);color:#dceef8;line-height:1.5;max-width:58ch}
+.sub-hero-media{border-radius:20px;overflow:hidden;border:1px solid #32d7fb44;box-shadow:0 22px 54px rgba(0,10,20,.48);background:#0a2639}
+.sub-hero-media img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.sub-badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.detail-box{background:#fff;border:1px solid #d5e4ee;border-radius:16px;padding:24px}
+.detail-box h3{font-size:21px;color:#071b2b;margin-bottom:12px}
+.detail-list{margin:0;padding-left:19px;display:grid;gap:9px;color:#4a6373;font-size:15.5px;line-height:1.55}
+.related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.related-card{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:15px;border:1px solid #32d7fb2c;background:rgba(10,38,57,.72);color:#fff;transition:transform .25s ease,border-color .25s ease}
+.related-card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.related-card strong{font-family:var(--font-display);font-size:18px;color:#fff}
+.related-card span{font-size:14px;color:#b4ccd9;line-height:1.5}
+.related-card em{font-style:normal;margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:var(--cyan)}
+
+@media(max-width:1000px){.faults-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bc-grid,.sub-hero-inner,.detail-grid,.related-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.faq-item summary{padding:16px 18px;font-size:16px}.faq-item p{padding:0 18px 16px;font-size:14.5px}.faults-grid{grid-template-columns:1fr}.bc-panel{padding:20px}}

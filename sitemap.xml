@@ -9,23 +9,47 @@
     <image:image>
       <image:loc>https://serviciotecnicoinvertercolombia.com/assets/og-cover.jpg</image:loc>
       <image:title>Digital Inverter — Reparación de neveras y nevecones en Cúcuta, Norte de Santander</image:title>
-      <image:caption>Servicio técnico a domicilio de neveras y nevecones convencionales e inverter en Cúcuta, Norte de Santander.</image:caption>
+      <image:caption>Servicio técnico a domicilio de neveras y nevecones convencionales e inverter en Cúcuta, Los Patios, Villa del Rosario y El Zulia.</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://serviciotecnicoinvertercolombia.com/reparacion-neveras-cucuta</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
       <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-neveras.jpg</image:loc>
-      <image:title>Reparación de neveras a domicilio en Cúcuta</image:title>
+      <image:title>Reparación de neveras a domicilio en Cúcuta, Los Patios, Villa del Rosario y El Zulia</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://serviciotecnicoinvertercolombia.com/reparacion-nevecones-cucuta</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
       <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-nevecones.webp</image:loc>
       <image:title>Reparación de nevecones convencionales e inverter en Cúcuta</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://serviciotecnicoinvertercolombia.com/electronica-tarjetas-inverter-cucuta</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
       <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-inverter.webp</image:loc>
-      <image:title>Diagnóstico y reparación de tarjetas electrónicas inverter</image:title>
+      <image:title>Diagnóstico y reparación de tarjetas electrónicas inverter en Cúcuta</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://serviciotecnicoinvertercolombia.com/mantenimiento-preventivo-neveras-cucuta</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
     <image:image>
       <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-mantenimiento.webp</image:loc>
-      <image:title>Mantenimiento preventivo de neveras y nevecones</image:title>
+      <image:title>Mantenimiento preventivo de neveras y nevecones en Cúcuta</image:title>
     </image:image>
   </url>
 </urlset>

@@ -212,3 +212,7 @@ dialog[open]{animation:dialogPop .32s cubic-bezier(.22,.61,.36,1) both}
 /* Evita desborde horizontal del pie entre 650 y 1200 px */
 footer{flex-wrap:wrap}
 .article-meta{margin-top:12px;font-size:13.5px;color:#b7d2e2}.article-meta strong{color:#e6f6fc}
+.brand-logo{display:block;height:44px;width:auto;object-fit:contain;transition:transform .25s ease,filter .25s ease}
+.brand:hover .brand-logo{transform:translateY(-1px);filter:drop-shadow(0 0 12px rgba(50,215,251,.35))}
+footer .brand-logo{height:38px}
+@media(max-width:650px){.brand-logo{height:34px}footer .brand-logo{height:32px}}

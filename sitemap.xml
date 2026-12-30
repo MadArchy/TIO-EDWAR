@@ -52,4 +52,24 @@
       <image:title>Mantenimiento preventivo de neveras y nevecones en Cúcuta</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://serviciotecnicoinvertercolombia.com/guia-fallas-neveras-inverter-cucuta</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-inverter.webp</image:loc>
+      <image:title>Guía de fallas frecuentes en neveras convencionales e inverter en Cúcuta</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://serviciotecnicoinvertercolombia.com/cobertura-cucuta-los-patios-villa-del-rosario-el-zulia</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://serviciotecnicoinvertercolombia.com/assets/service-neveras.jpg</image:loc>
+      <image:title>Técnico de neveras a domicilio en Cúcuta, Los Patios, Villa del Rosario y El Zulia</image:title>
+    </image:image>
+  </url>
 </urlset>

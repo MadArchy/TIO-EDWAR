@@ -1,5 +1,23 @@
 const WA_NUMBER = '573134969614'; // Configura el número oficial con código de país (solo dígitos), sin + ni espacios.
+const GA4_ID = ''; // Opcional: pega aquí tu ID de medición de Google Analytics 4 (ej. 'G-XXXXXXXXXX') para medir clics de WhatsApp y visitas.
 const whatsappReady = /^[1-9]\d{7,14}$/.test(WA_NUMBER);
+function trackEvent(name, params = {}) {
+  if (typeof window.gtag === 'function') window.gtag('event', name, params);
+}
+if (/^G-[A-Z0-9]+$/i.test(GA4_ID)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA4_ID, { anonymize_ip: true });
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+  document.head.appendChild(s);
+}
+document.addEventListener('click', e => {
+  const wa = e.target.closest('a[href*="wa.me"]');
+  if (wa) trackEvent('whatsapp_click', { page_path: location.pathname, link_text: (wa.textContent || 'WhatsApp').trim() });
+});
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 const revealEls = [...document.querySelectorAll('.reveal')];
@@ -15,7 +33,7 @@ if (whatsappReady) document.querySelector('.form-note').textContent='Revisa el m
 function showForm(){result.hidden=true;form.hidden=false;feedback.textContent=''}
 document.querySelectorAll('[data-request]').forEach(btn=>btn.addEventListener('click',()=>{trigger=btn;showForm();if(btn.dataset.service)form.elements.service.value=btn.dataset.service;dialog.showModal();form.elements.name.focus()}));
 dialog.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>trigger?.focus());dialog.addEventListener('click',e=>{if(e.target===dialog){const rect=dialog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)dialog.close()}});
-form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);message.value='Hola, Digital Inverter. Quiero solicitar un servicio técnico.\n\nNombre: '+data.get('name').trim()+'\nServicio: '+data.get('service')+'\nMarca/modelo: '+(data.get('model').trim()||'Por confirmar')+'\nFalla: '+data.get('problem').trim();form.hidden=true;result.hidden=false;message.focus();if(whatsappReady){const link=document.createElement('a');link.className='btn';link.target='_blank';link.rel='noopener';link.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message.value);link.textContent='Abrir WhatsApp';result.querySelector('.wa-link')?.remove();link.classList.add('wa-link');result.prepend(link)}});
+form.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(form);trackEvent('service_request_prepare',{service:data.get('service')||'otro',page_path:location.pathname});message.value='Hola, Digital Inverter. Quiero solicitar un servicio técnico.\n\nNombre: '+data.get('name').trim()+'\nServicio: '+data.get('service')+'\nMarca/modelo: '+(data.get('model').trim()||'Por confirmar')+'\nFalla: '+data.get('problem').trim();form.hidden=true;result.hidden=false;message.focus();if(whatsappReady){const link=document.createElement('a');link.className='btn';link.target='_blank';link.rel='noopener';link.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(message.value);link.textContent='Abrir WhatsApp';result.querySelector('.wa-link')?.remove();link.classList.add('wa-link');result.prepend(link)}});
 document.querySelector('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message.value);feedback.textContent='Solicitud copiada. No se ha enviado todavía.'}catch{message.focus();message.select();try{if(document.execCommand('copy')){feedback.textContent='Solicitud copiada. No se ha enviado todavía.';return}}catch{}feedback.textContent='Selecciona y copia manualmente el mensaje.'}});
 document.querySelector('#edit').addEventListener('click',()=>{showForm();form.elements.name.focus()});
 
